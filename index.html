@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo: Instructions before Login (Safe Test Only)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;margin:0;display:flex;align-items:center;justify-content:center;height:100vh}
+    .card{width:380px;background:#fff;padding:20px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.08);text-align:center}
+    h2{color:#111;margin:0 0 10px}
+    p{color:#444;font-size:14px}
+    .actions{margin-top:12px;display:flex;gap:8px}
+    button{padding:10px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+    .btn-info{background:#06b6d4;color:#fff;flex:1}
+    .btn-ghost{background:transparent;border:1px solid #06b6d4;color:#06b6d4;flex:1}
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:50}
+    .modal{width:90%;max-width:600px;background:#fff;border-radius:10px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,0.25)}
+    .note{font-size:13px;color:#555;margin-top:8px}
+    .consent-row{display:flex;align-items:center;gap:8px;margin-top:12px}
+  </style>
+</head>
+<body>
+
+  <div class="card" role="main" aria-label="Demo login flow">
+    <h2>TikTok Demo Login (Safe)</h2>
+    <p>ਪਹਿਲਾਂ "ਨਿਰਦੇਸ਼" ਪੜ੍ਹੋ ਅਤੇ ਫਿਰ ਸਹਿਮਤੀ ਦਿਓ — ਉਸ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡਾ Login page ਦਿਖਾਇਆ ਜਾਵੇਗਾ ਅਤੇ ਤੁਸੀਂ Blogger link ਨਵੀਂ 탭 ਵਿੱਚ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ।</p>
+
+    <div class="actions">
+      <button id="showInstructions" class="btn-info">ਸੂਚਨਾ ਪੜ੍ਹੋ</button>
+      <button id="openLogin" class="btn-ghost">Login Page (Skip)</button>
+    </div>
+
+    <div class="note">ਨੋਟ: ਇਸ ਡੈਮੋ ਨੂੰ ਸਿਰਫ਼ ਕਨਸੈਂਟ ਤੇ ਟੈਸਟਿੰਗ ਲਈ ਵਰਤੋ — ਕਿਸੇ ਹੋਰ ਦੀ personal info ਲੈਣ ਲਈ ਨਹੀਂ।</div>
+  </div>
+
+  <!-- Instructions Modal -->
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <h3>TikTok ਵਰਤਣ ਦੇ ਨਿਰਦੇਸ਼ — ਸਿੱਖਣ ਲਈ</h3>
+      <p style="white-space:pre-wrap">
+1) ਐਪ ਖੋਲ੍ਹੋ ਤੇ "Sign up" 'ਤੇ ਜਾਓ। 
+2) ਆਪਣਾ email/phone verify ਕਰੋ। 
+3) ਨਵਾਂ account ਬਣਾਉਣ ਲਈ steps follow ਕਰੋ।
+      </p>
+
+      <div class="consent-row">
+        <input id="consent" type="checkbox" />
+        <label for="consent">ਮੈਂ ਇਹ ਨਿਰਦੇਸ਼ ਪੜ੍ਹ ਲਏ ਹਾਂ ਅਤੇ demo ਲਈ ਸਹਿਮਤ ਹਾਂ।</label>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button id="proceedBtn" class="btn-info" style="flex:1" disabled>Proceed: Open Blogger + Show Login</button>
+        <button id="closeBtn" class="btn-ghost" style="flex:1">Close</button>
+      </div>
+
+      <div class="note">ਬ੍ਰਾਉਜ਼ਰ ਸੁਰੱਖਿਆ ਕਾਰਨ, ਨਵੀਂ ਟੈਬ ਖੋਲ੍ਹਣਾ ਯੂਜ਼ਰ ਕਲਿੱਕ 'ਤੇ ਹੀ ਹੋਏਗਾ — ਇਸ ਲਈ "Proceed" ਯੂਜ਼ਰ ਕੰਮ ਤੇ ਹੀ ਸਹੀ ਤਰ੍ਹਾਂ ਖੋਲ੍ਹੇਗਾ।</div>
+    </div>
+  </div>
+
+  <!-- Example: embedded login area (initially hidden) -->
+  <div id="loginArea" style="display:none;position:fixed;right:20px;bottom:20px;width:360px;background:#fff;padding:14px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.12)">
+    <!-- ਤੁਸੀਂ ਇੱਥੇ ਆਪਣਾ TikTok login html/embed ਰੱਖ ਸਕਦੇ ਹੋ (own demo only) -->
+    <strong>Demo Login Page</strong>
+    <div style="margin-top:8px">
+      <input placeholder="Email or phone" style="width:100%;padding:8px;margin-bottom:8px"/>
+      <input placeholder="Password" type="password" style="width:100%;padding:8px"/>
+      <button style="width:100%;padding:10px;background:#ff0050;color:#fff;border-radius:8px;border:0;margin-top:8px">Log In (Demo)</button>
+    </div>
+    <div style="font-size:12px;color:#666;margin-top:8px">ਇਹ ਸਿਰਫ਼ demonstration ਹੈ — ਅਸਲੀ credentials ਨਾ ਪਾਓ।</div>
+  </div>
+
+<script>
+  // ====== CONFIGURE ======
+  // ਆਪਣਾ Blogger link ਇੱਥੇ ਦਿਓ:
+  const BLOGGER_URL = 'https://your-blogger-link.example.com'; // <-- ਇਸਨੂੰ ਆਪਣੀ link ਨਾਲ ਬਦਲੋ
+
+  // ====== DOM ======
+  const modal = document.getElementById('modal');
+  const showInstructions = document.getElementById('showInstructions');
+  const closeBtn = document.getElementById('closeBtn');
+  const consent = document.getElementById('consent');
+  const proceedBtn = document.getElementById('proceedBtn');
+  const openLogin = document.getElementById('openLogin');
+  const loginArea = document.getElementById('loginArea');
+
+  // Show modal on "ਸੂਚਨਾ ਪੜ੍ਹੋ"
+  showInstructions.addEventListener('click', () => {
+    consent.checked = false;
+    proceedBtn.disabled = true;
+    modal.style.display = 'flex';
+  });
+
+  // Close modal
+  closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
+
+  // Enable proceed only if consent checked
+  consent.addEventListener('change', () => {
+    proceedBtn.disabled = !consent.checked;
+  });
+
+  // When proceed clicked:
+  proceedBtn.addEventListener('click', () => {
+    // 1) ਇੱਥੇ ਅਸੀਂ ਨਵੀਂ ਟੈਬ ਵਿੱਚ Blogger ਖੋਲ੍ਹਦੇ ਹਾਂ।
+    //    ਬ੍ਰਾਉਜ਼ਰ pop-up policy: ਇਸ ਨੂੰ successful ਬਣਾਉਣ ਲਈ proceedBtn 'ਤੇ ਹੀ ਕਲਿੱਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ.
+    try {
+      window.open(BLOGGER_URL, '_blank', 'noopener');
+    } catch (e) {
+      console.warn('Could not open new tab — browser blocked it', e);
+    }
+
+    // 2) Show the demo login area on the same page
+    loginArea.style.display = 'block';
+
+    // 3) Close modal
+    modal.style.display = 'none';
+  });
+
+  // If user directly chooses to open login (skip instructions)
+  openLogin.addEventListener('click', () => {
+    // ਸਿਰਫ਼ local demo login ਦਿਖਾਓ — ਨਹੀਂ ਖੋਲ੍ਹਣਾ blogger
+    loginArea.style.display = 'block';
+    // ਨੋਟ: ਜੇ ਤੁਸੀਂ ਇੱਥੇ ਵੀ Blogger ਖੋਲ੍ਹਣਾ ਚਾਹੋ ਤਾਂ ensure user-permission
+  });
+</script>
+</body>
+</html>
+
